@@ -1,0 +1,8 @@
+print("Hello, world!")
+print('Pythonだいすき')
+print(123)
+print('Hello, world!', 123)
+print('Hello, world!', 123, sep='\n')
+print('Hello, world!', end=' ')
+print(123)
+print('Hello, world!', 123, sep=' ', end='!')
