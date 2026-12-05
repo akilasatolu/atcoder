@@ -28,4 +28,4 @@ a.out
 *.out
 
 # その他
-test/*
+sandbox/*
