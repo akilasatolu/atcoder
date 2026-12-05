@@ -41,6 +41,12 @@ python3 scripts/new.py abc107
 
 提出は、ブラウザで AtCoder の提出ページから行います。
 
+解答は、次のコマンドでクリップボードにコピーできます（macOS）。コピーしたら提出ページに貼り付けます。
+
+```sh
+pbcopy < contests/abc107/b/main.py
+```
+
 ## new.py
 
 ```sh
