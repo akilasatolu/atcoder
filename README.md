@@ -33,12 +33,18 @@ python3 scripts/new.py abc107 b
 python3 scripts/test.py abc107 b
 ```
 
+コンテストの全問題をまとめて作る場合は、問題名を省略します。
+
+```sh
+python3 scripts/new.py abc107
+```
+
 提出は、ブラウザで AtCoder の提出ページから行います。
 
 ## new.py
 
 ```sh
-python3 scripts/new.py <コンテスト> <問題> [--url URL]
+python3 scripts/new.py <コンテスト> [問題] [--url URL]
 ```
 
 | オプション | 意味 | 省略したとき |
@@ -46,7 +52,9 @@ python3 scripts/new.py <コンテスト> <問題> [--url URL]
 | `--url URL` | サンプルを取得する問題ページ | `https://atcoder.jp/contests/<コンテスト>/tasks/<コンテスト>_<問題>` |
 | `-h`, `--help` | 使い方を表示 | |
 
-URL が上の規則と違う問題では、`--url` で指定します。
+`問題` を省略すると、問題一覧ページから全問題を取得します。フォルダ名は問題の記号を小文字にしたもの（`a`、`b` など）です。このとき `--url` は使えません。
+
+1問だけ指定して URL が上の規則と違う問題では、`--url` で指定します。
 
 ```sh
 python3 scripts/new.py <コンテスト> <問題> --url <問題ページのURL>
@@ -54,7 +62,7 @@ python3 scripts/new.py <コンテスト> <問題> --url <問題ページのURL>
 
 - 既にある `main.py` は上書きしません。
 - `tests/` の `sample-N.in` と `sample-N.out` は、取得し直すと上書きされます。
-- ログインしないため、開催中のコンテストのサンプルは取得できません。
+- ログインしないため、開催中のコンテストの問題は取得できません。
 
 ## test.py
 
