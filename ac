@@ -1,0 +1,29 @@
+#!/bin/sh
+# scripts/ のコマンドを短く呼び出す
+root=$(cd "$(dirname "$0")" && pwd)
+
+usage() {
+    cat >&2 <<'USAGE'
+使い方:
+  ./ac n <コンテスト> [問題] [--url URL]     フォルダ作成とサンプル取得
+  ./ac t <コンテスト> <問題> [--timeout 秒]  サンプルでテスト
+  ./ac c <コンテスト> <問題>                 解答をコピー(macOS)
+USAGE
+    exit 2
+}
+
+[ $# -ge 1 ] || usage
+command=$1
+shift
+
+case $command in
+    n) exec python3 "$root/scripts/new.py" "$@" ;;
+    t) exec python3 "$root/scripts/test.py" "$@" ;;
+    c)
+        [ $# -eq 2 ] || usage
+        source="$root/contests/$1/$2/main.py"
+        [ -f "$source" ] || { echo "解答がありません: $source" >&2; exit 1; }
+        pbcopy < "$source" && echo "コピーしました: contests/$1/$2/main.py"
+        ;;
+    *) usage ;;
+esac

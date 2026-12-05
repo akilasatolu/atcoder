@@ -6,6 +6,7 @@ AtCoder の解答を管理するリポジトリです。
 
 ```
 .
+├── ac                   # 短いコマンド
 ├── contests/
 │   └── abc107/          # コンテスト
 │       └── b/           # 問題
@@ -46,6 +47,16 @@ python3 scripts/new.py abc107
 ```sh
 pbcopy < contests/abc107/b/main.py
 ```
+
+## 短いコマンド（ac）
+
+`ac` を使うと、短く入力できます。オプションは各スクリプトと同じです。
+
+| コマンド | 同じ操作 |
+|---|---|
+| `./ac n abc107` | `python3 scripts/new.py abc107` |
+| `./ac t abc107 b` | `python3 scripts/test.py abc107 b` |
+| `./ac c abc107 b` | `pbcopy < contests/abc107/b/main.py`（macOS） |
 
 ## new.py
 
