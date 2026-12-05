@@ -29,3 +29,5 @@ a.out
 
 # その他
 sandbox/*
+# サンプルケース
+contests/**/tests/
