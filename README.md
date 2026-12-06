@@ -15,6 +15,8 @@ AtCoder の解答を管理するリポジトリです。
 ├── scripts/
 │   ├── new.py           # フォルダ作成とサンプル取得
 │   └── test.py          # サンプルでテスト
+├── snippets/
+│   └── snippets.py      # コピペ用のスニペット集
 ├── templates/
 │   └── main.py          # 解答のひな形
 └── sandbox/             # 試し書き
