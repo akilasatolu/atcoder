@@ -1,0 +1,8 @@
+{
+  // AtCoder のコンテスト中は、生成AIを使うコード補完が禁止されているため無効にする
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.nextEditSuggestions.enable": false,
+  "chat.disableAIFeatures": true
+}
