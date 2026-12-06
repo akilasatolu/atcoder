@@ -7,6 +7,7 @@ usage() {
 使い方:
   ./atc n <コンテスト> [問題] [--url URL]     フォルダ作成とサンプル取得
   ./atc t <コンテスト> <問題> [--timeout 秒]  サンプルでテスト
+  ./atc t sandbox                            sandbox/ をテスト
   ./atc c <コンテスト> <問題>                 解答をコピー(macOS)
 USAGE
     exit 2

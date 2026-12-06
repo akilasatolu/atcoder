@@ -1,6 +1,7 @@
 """サンプルケースで解答をテストする。
 
 使い方: python3 scripts/test.py abc107 b
+        python3 scripts/test.py sandbox   # sandbox/ の main.py と tests/
 
 contests/<コンテスト>/<問題>/tests/ に置いた
 sample-1.in と sample-1.out のような組を順に実行する。
@@ -58,12 +59,19 @@ def run_case(source, in_file, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description="サンプルケースで解答をテストする")
-    parser.add_argument("contest", help="例: abc107")
-    parser.add_argument("problem", help="例: b")
+    parser.add_argument("contest", help="例: abc107、sandbox")
+    parser.add_argument("problem", nargs="?", help="例: b(sandbox のときは不要)")
     parser.add_argument("--timeout", type=float, default=2.0, help="制限時間(秒)")
     args = parser.parse_args()
 
-    problem_dir = ROOT / "contests" / args.contest / args.problem
+    if args.contest == "sandbox":
+        if args.problem is not None:
+            parser.error("sandbox では問題を指定しません")
+        problem_dir = ROOT / "sandbox"
+    elif args.problem is None:
+        parser.error("問題を指定してください")
+    else:
+        problem_dir = ROOT / "contests" / args.contest / args.problem
     source = problem_dir / "main.py"
     if not source.is_file():
         sys.exit(f"解答がありません: {source}")

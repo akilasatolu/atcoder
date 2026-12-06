@@ -89,6 +89,12 @@ python3 scripts/new.py <コンテスト> <問題> --url <問題ページのURL>
 python3 scripts/test.py <コンテスト> <問題> [--timeout 秒]
 ```
 
+`sandbox` を指定すると、`sandbox/main.py` を `sandbox/tests/` のケースでテストします。`sandbox/` は Git の管理外です。
+
+```sh
+./atc t sandbox
+```
+
 | オプション | 意味 | 省略したとき |
 |---|---|---|
 | `--timeout 秒` | 1ケースあたりの制限時間（小数も可） | 2秒 |
